@@ -33,6 +33,7 @@ PAGE_UPDATED = {
     "tier-list": "2026-11-29",
     "stages": "2026-11-29",
     "codex": "2026-11-29",
+    "demo": "2026-11-29",
 }
 FOOTER_BADGE = "Launch build (patch 2.1.8)"
 # AdSense publisher id for this site (account: ads@be-winner.com).
