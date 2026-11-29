@@ -705,12 +705,19 @@ def build(cfg: dict | None = None, content_dir: Path = CONTENT_DIR) -> list[dict
         elif layout == "hub":
             kind = page.get("hub", "guides")
             listing = f'<div class="guide-list">\n  {guide_list(pages, kind=kind)}\n</div>'
+            lead = page.get("lead_html") or ""
+            tail = page.get("tail_html") or ""
+            intro = f'<p>{page["intro"]}</p>' if page.get("intro") else ""
+            if "{listing}" in lead:
+                content = lead.replace("{listing}", listing) + tail
+            else:
+                content = f'{lead}{intro}\n{listing}{tail}'
             body = article(
                 depth_of(page["path"]),
                 page.get("crumbs") or [("Home", "/"), (page.get("h1", "Guides"), "")],
                 page["h1"],
                 page["meta"],
-                f'<p>{page["intro"]}</p>\n{listing}',
+                content,
                 page.get("sources") or [],
                 show_stuck_prompt=True,
                 show_ads=True,

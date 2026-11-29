@@ -27,7 +27,13 @@ PREFIX = "/warhammer-survivors/"
 # after SITE_UPDATED gets an entry in PAGE_UPDATED; both dates are rendered
 # from here, so the footer can no longer drift from the stamp above it.
 SITE_UPDATED = "2026-11-27"
-PAGE_UPDATED = {"evolutions/best-evolutions": "2026-11-28"}
+PAGE_UPDATED = {
+    "evolutions/best-evolutions": "2026-11-28",
+    "glossary": "2026-11-29",
+    "tier-list": "2026-11-29",
+    "stages": "2026-11-29",
+    "codex": "2026-11-29",
+}
 FOOTER_BADGE = "Launch build (patch 2.1.8)"
 # AdSense publisher id for this site (account: ads@be-winner.com).
 ADSENSE_CLIENT = "ca-pub-8359621843582672"
@@ -119,8 +125,8 @@ def rewrite(html: str, key: str = "") -> str:
             html,
         )
         html = re.sub(
-            r"Last updated (?:[A-Z][a-z]+ \d{1,2}, \d{4}|\d{4}-\d{2}-\d{2})\.",
-            f"Last updated {day}.",
+            r"Last updated (?:[A-Z][a-z]+ \d{1,2}, \d{4}|\d{4}-\d{2}-\d{2})(?= · Launch build \(patch 2\.1\.8\)\.|\.|</)",
+            f"Last updated {day}",
             html,
         )
     html = html.replace('<span class="fm">Warhammer Survivors Guide</span>', '<span class="fm">Warhammer Survivors Guide</span><span class="flinks"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a></span>')
